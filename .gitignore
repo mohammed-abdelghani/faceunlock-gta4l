@@ -1,0 +1,5 @@
+upstream/
+out/
+third_party/
+*.keystore
+*.jks
