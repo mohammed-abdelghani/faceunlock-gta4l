@@ -5,7 +5,7 @@
 #   <base system dir> must contain:
 #     framework/framework.jar
 #     framework/services.jar
-#     apex/com.google.android.art.capex   (or .apex)
+#     apex/com.android.art.capex      (or .apex / com.google.android.art.*)
 #
 # Required tools (env vars):
 #   JAVA_HOME   JDK 17
@@ -32,7 +32,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 for f in framework/framework.jar framework/services.jar; do
     [[ -f $SYS/$f ]] || { echo "missing $SYS/$f" >&2; exit 1; }
 done
-[[ -e $SYS/apex/com.google.android.art.capex || -e $SYS/apex/com.google.android.art.apex ]] \
+[[ -e $SYS/apex/com.android.art.capex || -e $SYS/apex/com.google.android.art.capex \
+   || -e $SYS/apex/com.android.art.apex || -e $SYS/apex/com.google.android.art.apex ]] \
     || { echo "missing ART apex under $SYS/apex" >&2; exit 1; }
 
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

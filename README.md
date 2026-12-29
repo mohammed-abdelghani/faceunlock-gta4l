@@ -27,7 +27,7 @@ installation on any other fingerprint or build id.
 | Root | KernelSU Next, `ksud` userspace |
 
 The four base image inputs (`framework.jar`, `services.jar`,
-`framework-res.apk`, `com.google.android.art.capex`) are distributed as a
+`framework-res.apk`, `com.android.art.capex`) are distributed as a
 GitHub Release asset of this private repository. Their SHA-256 checksums are
 recorded in `inputs/SHA256SUMS.baseimage`.
 

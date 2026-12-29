@@ -28,8 +28,8 @@ sudo cat "$SYS/framework/services.jar"  > "$T/services.jar"
 "$D2J" -f -o "$T/cp/services.jar"  "$T/services.jar"  >/dev/null
 # core-libart.jar 在 ART apex 的 payload(ext4)里。不 mount,用 unzip + debugfs dump 取出来。
 # A17 的 ART apex 是压缩格式 .capex(内含 original_apex),bp1a/ap3a 是 .apex;两种都找、都认。
-ART_APEX=$(sudo bash -c 'for f in "$1"/apex/com.google.android.art.capex "$1"/apex/com.google.android.art.apex; do [ -e "$f" ] && { echo "$f"; break; }; done' _ "$SYS")
-[[ -n $ART_APEX ]] || { echo "找不到 ART apex(com.google.android.art.{capex,apex})" >&2; exit 1; }
+ART_APEX=$(sudo bash -c 'for f in "$1"/apex/com.google.android.art.capex "$1"/apex/com.android.art.capex "$1"/apex/com.google.android.art.apex "$1"/apex/com.android.art.apex; do [ -e "$f" ] && { echo "$f"; break; }; done' _ "$SYS")
+[[ -n $ART_APEX ]] || { echo "找不到 ART apex(com.google.android.art.{capex,apex} / com.android.art.{capex,apex})" >&2; exit 1; }
 sudo cat "$ART_APEX" > "$T/art.apex"
 ( cd "$T"
   if unzip -l art.apex 2>/dev/null | grep -q original_apex; then
