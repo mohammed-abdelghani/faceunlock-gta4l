@@ -41,7 +41,9 @@ APKTOOL=$DEST/apktool.jar
 if [ ! -x "$DEST/build-tools/aapt2" ]; then
     fetch "https://dl.google.com/android/repository/build-tools_r35_linux.zip" "$DEST/build-tools.zip"
     unzip -q -o "$DEST/build-tools.zip" -d "$DEST/bt-tmp"
-    mv "$DEST/bt-tmp/android-35" "$DEST/build-tools"
+    BT_DIR=$(find "$DEST/bt-tmp" -mindepth 1 -maxdepth 1 -type d | head -1)
+    [ -n "$BT_DIR" ] && [ -x "$BT_DIR/aapt2" ] || { echo "unexpected build-tools archive layout" >&2; exit 1; }
+    mv "$BT_DIR" "$DEST/build-tools"
     rm -rf "$DEST/bt-tmp" "$DEST/build-tools.zip"
 fi
 BT=$DEST/build-tools
