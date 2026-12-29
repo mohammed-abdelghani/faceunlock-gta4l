@@ -43,8 +43,8 @@ def xml_names(xdir):
             continue
         tree = ET.parse(os.path.join(xdir, fn))
         for el in tree.iter():
-            for attr in ("name",):
-                value = el.get(ANDROID + attr)
+            for attr in ("name", ANDROID + "name"):
+                value = el.get(attr)
                 if value:
                     names.add(value)
     return names
