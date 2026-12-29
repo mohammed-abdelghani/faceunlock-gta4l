@@ -1,0 +1,6 @@
+id=faceunlock_services
+name=Face Unlock (services.jar)
+version=v1
+versionCode=1
+author=facework
+description=Patched services.jar with the Sense face provider and permission hooks, plus ro.face.sense_service=true. Requires the faceunlock_app module. Built only for the verified gta4l ROM build.
