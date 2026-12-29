@@ -1,0 +1,15 @@
+# Checksums of the base image inputs, recorded at extraction time.
+# Paths are relative to the root of baseimage-system.tar.gz
+# (which unpacks to baseimage/system/).
+#
+# Device: Samsung SM-T505 (gta4l), custom LineageOS-based ROM
+# fingerprint: samsung/gta4leea/gta4l:12/SP1A.210812.016/T505XXS8CXG1:user/release-keys
+# display.id:  CP2A.260605.016 (Android 17, SDK 37)
+#
+# All four files were pulled from the same running build and verified identical
+# to the copies used during preparation.
+
+f108b83cc68581766b06afd1000004422737f8c110de71214c2ef5c1c73ce7ed  framework/framework.jar
+4d639779de430c68c47a6e0f21323ef2ee86462df4e2073e574ababd83a8ffdf  framework/services.jar
+690cb03551e25cff7c0b69cc3d3c34cf48229f577769422d2b904b9ac7306218  framework/framework-res.apk
+0185169054e2ef0d6610c85d0c3f11dec2d3f98bb0e35f9767768b98dc225dd3  apex/com.google.android.art.capex
