@@ -50,7 +50,7 @@ recorded in `inputs/SHA256SUMS.baseimage`.
 
 All compilation runs in GitHub Actions. No build tools are required locally.
 
-1. Push to `main` or run the `Unified OTA-safe module` workflow manually (`workflow_dispatch`).
+1. Push your changes to `main`, then run the `Unified OTA-safe module` workflow manually (`workflow_dispatch`).
 2. Download the `faceunlock-gta4l` artifact (`faceunlock-gta4l.zip`) from the workflow run summary.
 
 Any failure in dex verification, `ServicesPatcher` self-check, APK signing,
