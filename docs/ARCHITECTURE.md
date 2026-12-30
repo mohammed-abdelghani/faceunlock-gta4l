@@ -1,5 +1,7 @@
 # Architecture — Face Unlock for gta4l
 
+**العربية:** [ARCHITECTURE.ar.md](ARCHITECTURE.ar.md)
+
 This document describes how the unified KernelSU module is structured and
 how its components interact at install time and at boot time.
 

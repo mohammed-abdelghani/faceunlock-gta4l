@@ -1,5 +1,7 @@
 # Face Unlock for gta4l
 
+**العربية:** [README.ar.md](README.ar.md)
+
 [![Build](https://github.com/mohammed-abdelghani/faceunlock-gta4l/actions/workflows/unified.yml/badge.svg)](https://github.com/mohammed-abdelghani/faceunlock-gta4l/actions/workflows/unified.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 

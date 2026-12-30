@@ -1,5 +1,7 @@
 # Third-party notices
 
+**العربية:** [THIRD_PARTY_NOTICES.ar.md](THIRD_PARTY_NOTICES.ar.md)
+
 This project builds on work by other authors. The following components are
 used:
 
