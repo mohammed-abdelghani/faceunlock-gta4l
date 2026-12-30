@@ -5,7 +5,7 @@
 [![Build](https://github.com/mohammed-abdelghani/faceunlock-gta4l/actions/workflows/unified.yml/badge.svg)](https://github.com/mohammed-abdelghani/faceunlock-gta4l/actions/workflows/unified.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Software face unlock for the Samsung Galaxy Tab A 8.0 (SM-T505, `gta4l`)
+Software face unlock for the Samsung Galaxy Tab A7 (SM-T505, `gta4l`)
 running a custom LineageOS-based Android 17 build, powered by KernelSU Next.
 
 The implementation is based on **ParanoidSense**: a software face sensor

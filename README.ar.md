@@ -5,7 +5,7 @@
 
 **English:** [README.md](README.md)
 
-فتحة وجه برمجية لجهاز Samsung Galaxy Tab A 8.0 (SM-T505، `gta4l`)
+فتحة وجه برمجية لجهاز Samsung Galaxy Tab A7 (SM-T505، `gta4l`)
 الذي يعمل بنسخة LineageOS مخصصة مبنية على Android 17، معتمدة على
 KernelSU Next.
 
