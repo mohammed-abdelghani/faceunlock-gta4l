@@ -43,8 +43,9 @@ The four base image inputs (`framework.jar`, `services.jar`,
 GitHub Release asset of this private repository. Their SHA-256 checksums are
 recorded in `inputs/SHA256SUMS.baseimage`.
 
-> **Status:** working on `CP2A.260605.016` — see [docs/PROGRESS.md](docs/PROGRESS.md)
-> and [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) for debugging notes.
+> **Status:** verified working on `CP2A.260605.016` (face enrolled,
+> unlock accepted). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for
+> how the module works.
 
 ## Building
 
