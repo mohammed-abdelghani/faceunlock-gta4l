@@ -32,11 +32,6 @@
     <string name="security_settings_face_enroll_error_dialog_title">Enrollment was not completed</string>
     <string name="security_settings_face_enroll_error_generic_dialog_message">"Face enrollment didn't work."</string>
     <string name="security_settings_face_enroll_error_timeout_dialog_message">Face enrollment time limit reached. Try again.</string>
-    <string name="security_settings_face_enroll_error_timeout_dialog_title">Face Unlock setup timed out</string>
-    <string name="security_settings_face_enroll_finish_description_with_bp">Now you can use your face to unlock your phone or verify it’s you, like when you sign in to apps or approve a purchase</string>
-    <string name="security_settings_face_enroll_finish_description_without_bp">"Now when you pick up your phone or tap the screen, you can use your face to unlock.
-
-Face Unlock works best when there’s enough light and you’re not wearing a mask or dark glasses."</string>
     <string name="security_settings_face_enroll_finish_title">Looks good!</string>
     <string name="security_settings_face_enroll_improve_face_alert_body">"Delete your current face model to set up Face Unlock again.
 
@@ -92,23 +87,9 @@ Note: You can’t use your face to unlock this device. For more information, con
     <string name="security_settings_face_enroll_introduction_title_unlock_disabled">Use your face to authenticate</string>
     <string name="security_settings_face_enroll_must_re_enroll_subtitle">Improve security and performance</string>
     <string name="security_settings_face_enroll_must_re_enroll_title">Set up Face Unlock again</string>
-    <string name="security_settings_face_enroll_next">Next</string>
-    <string name="security_settings_face_enroll_partial_message">To improve performance, you can set up Face Unlock again in Settings</string>
-    <string name="security_settings_face_enroll_partial_start_over">Start over</string>
-    <string name="security_settings_face_enroll_partial_title">Face Unlock setup finished</string>
     <string name="security_settings_face_enroll_repeat_title">Center your face in the circle</string>
     <string name="security_settings_face_enroll_should_re_enroll_subtitle">Set up Face Unlock again</string>
     <string name="security_settings_face_enroll_should_re_enroll_title">Improve Face Unlock performance</string>
-    <string name="security_settings_face_enroll_timeout_message">"Try fast setup instead. Keep in mind, your head may need to be more directly in front of your phone when using Face Unlock.
-
-To improve performance, you can set up Face Unlock again in Settings."</string>
-    <string name="security_settings_face_enroll_timeout_title">Can’t continue setup</string>
-    <string name="security_settings_face_enroll_timeout_try_again">Try again</string>
-    <string name="security_settings_face_enroll_timeout_use_fast_setup">Use fast setup</string>
-    <string name="security_settings_face_enroll_too_hot_exit_setup">Exit setup</string>
-    <string name="security_settings_face_enroll_too_hot_message">Face Unlock setup can’t be completed because the phone is too hot. Try again later when the phone cools down.</string>
-    <string name="security_settings_face_enroll_too_hot_skip_face_unlock">Skip Face Unlock</string>
-    <string name="security_settings_face_enroll_too_hot_title">Phone is too hot</string>
     <string name="security_settings_face_preference_summary">Face added</string>
     <string name="security_settings_face_preference_summary_none">Tap to set up face</string>
     <string name="security_settings_face_preference_title">Face Unlock</string>

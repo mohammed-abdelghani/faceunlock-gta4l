@@ -11,8 +11,9 @@
 #   FACEUNLOCK_KEYSTORE  PKCS12 keystore, alias faceunlock, password android.
 #   PARANOIDSENSE_DIR    optional override for the upstream checkout
 #
-# The two education-page assets (face_education_lottie.json, face_settings.mp4)
-# are not committed; they come from the pinned upstream checkout.
+# The education-page asset (face_education_lottie.json) is not committed; it
+# comes from the pinned upstream checkout. (raw/face_settings is unused on
+# Android 17 Settings.apk.)
 set -euo pipefail
 
 SYS=$(realpath "$1")
@@ -23,7 +24,7 @@ UP=${PARANOIDSENSE_DIR:-$ROOT/third_party/ParanoidSense}
 RAW=$UP/overlay/res/raw
 : "${JAVA_HOME:=/usr/lib/jvm/java-17-openjdk-amd64}" "${BT:?}"
 KS=${FACEUNLOCK_KEYSTORE:?set FACEUNLOCK_KEYSTORE to the PKCS12 keystore path}
-[[ -f $RAW/face_education_lottie.json && -f $RAW/face_settings.mp4 ]] \
+[[ -f $RAW/face_education_lottie.json ]] \
     || { echo "missing upstream education assets in $RAW, run scripts/fetch_upstream.sh" >&2; exit 1; }
 [[ -f $KS ]] || { echo "keystore not found: $KS" >&2; exit 1; }
 
@@ -31,7 +32,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir -p "$OUT" "$T/ores"
 
 echo "==== aapt2 link overlay"
-for f in $(find "$OVL/res" -type f -not -path "*/res/raw/*") "$RAW/face_education_lottie.json" "$RAW/face_settings.mp4"; do
+for f in $(find "$OVL/res" -type f -not -path "*/res/raw/*") "$RAW/face_education_lottie.json"; do
     "$BT/aapt2" compile "$f" -o "$T/ores/"; done
 "$BT/aapt2" link -o "$T/overlay.apk" --manifest "$OVL/AndroidManifest.xml" \
     -I "$SYS/framework/framework-res.apk" --min-sdk-version 35 --target-sdk-version 35 "$T"/ores/*.flat

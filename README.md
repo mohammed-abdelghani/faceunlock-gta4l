@@ -31,6 +31,9 @@ The four base image inputs (`framework.jar`, `services.jar`,
 GitHub Release asset of this private repository. Their SHA-256 checksums are
 recorded in `inputs/SHA256SUMS.baseimage`.
 
+> **Status:** bring-up in progress — see [docs/PROGRESS.md](docs/PROGRESS.md)
+> for the full debugging log and the current blocker.
+
 ## Building
 
 All compilation runs in GitHub Actions. No build tools are required locally.
