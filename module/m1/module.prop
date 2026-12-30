@@ -1,6 +1,0 @@
-id=faceunlock_app
-name=Face Unlock (application)
-version=v1
-versionCode=1
-author=Mohammed Abdelghani
-description=FaceUnlock priv-app (com.android.faceunlock), Settings overlay, permission XMLs. Requires the matching services.jar module. Built only for the verified gta4l ROM build.

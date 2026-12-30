@@ -24,9 +24,8 @@ and leaves the stock `services.jar` untouched (no bootloop). It also
 enforces non-root `umount_modules=false` KernelSU profiles for
 `com.android.settings` and `com.android.faceunlock`.
 
-Legacy split modules (`faceunlock_app` / `faceunlock-m1.zip` and
-`faceunlock_services` / `faceunlock-m2.zip`) remain in the repo for
-reference and are automatically disabled if present when installing the
+Legacy split modules (`faceunlock_app` and `faceunlock_services`) are
+automatically disabled if present on the device when installing the
 unified module.
 
 ## Verified target
@@ -44,25 +43,22 @@ The four base image inputs (`framework.jar`, `services.jar`,
 GitHub Release asset of this private repository. Their SHA-256 checksums are
 recorded in `inputs/SHA256SUMS.baseimage`.
 
-> **Status:** bring-up in progress — see [docs/PROGRESS.md](docs/PROGRESS.md)
-> for the full debugging log and the current blocker.
+> **Status:** working on `CP2A.260605.016` — see [docs/PROGRESS.md](docs/PROGRESS.md)
+> and [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) for debugging notes.
 
 ## Building
 
 All compilation runs in GitHub Actions. No build tools are required locally.
 
-1. Push to `main` or run the workflows manually (`workflow_dispatch`).
-2. `M1 app` produces the `faceunlock-m1` artifact; `M2 services.jar`
-   produces the `faceunlock-m2` artifact.
-3. Download the artifacts from the workflow run summary.
+1. Push to `main` or run the `Unified OTA-safe module` workflow manually (`workflow_dispatch`).
+2. Download the `faceunlock-gta4l` artifact (`faceunlock-gta4l.zip`) from the workflow run summary.
 
-Any failure in dex verification, permission patching, APK signing or
-zipalign checks stops the build and no module zip is produced.
+Any failure in dex verification, `ServicesPatcher` self-check, APK signing,
+or zipalign checks stops the build and no module zip is produced.
 
 ## Installing
 
-Install `faceunlock-m1.zip` first, then `faceunlock-m2.zip`, through the
-KernelSU manager. Reboot after each install.
+Install `faceunlock-gta4l.zip` through the KernelSU manager and reboot.
 
 After boot:
 
@@ -78,26 +74,26 @@ of standby.
 
 ## Manual recovery
 
-The modules ship with two independent protection layers: an install-time
-fingerprint check and a runtime guard that disables the module when
-`system_server` restarts three times before `sys.boot_completed`.
+The module ships with two independent protection layers: safe abort
+(leaving stock `services.jar` untouched if hooks fail to match) and a
+runtime guard that disables the module when `system_server` restarts
+three times before `sys.boot_completed`.
 
 If the device still fails to boot:
 
 1. KernelSU Safe Mode: after the first boot animation, press the Volume
    Down key more than three times (press-release, not hold). All modules
-   are disabled; uninstall the offending module from the manager and
+   are disabled; uninstall `faceunlock_gta4l` from the manager and
    reboot. Note: the Safe Mode volume-key listener is part of the kernel
    integration; confirm it works on this build before relying on it.
 2. ADB recovery: if `adb` still responds during the failed boot, run
-   `adb shell`, then `touch /data/adb/modules/faceunlock_services/disable`
-   (and the same for `faceunlock_app`), then `adb reboot`.
+   `adb shell`, then `touch /data/adb/modules/faceunlock_gta4l/disable`,
+   then `adb reboot`.
 3. Recovery/ksud: boot to a custom recovery, mount `data`, and run
-   `/data/adb/ksud module disable faceunlock_services` (same for
-   `faceunlock_app`), then reboot. Deleting `/data/adb/ksud` prevents all
-   module loading entirely.
-4. Last resort: reflash the ROM image. The modules are runtime mounts only
-   and do not modify any partition, so reflashing restores the stock state.
+   `/data/adb/ksud module disable faceunlock_gta4l`, then reboot.
+   Deleting `/data/adb/ksud` prevents all module loading entirely.
+4. Last resort: reflash the ROM image. The module uses runtime mounts only
+   and does not modify any partition, so reflashing restores the stock state.
 
 ## Limitations
 
