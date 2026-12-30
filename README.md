@@ -6,15 +6,28 @@ software face sensor inside `system_server` that uses the front camera and
 the Megvii face engine. It does not require a biometrics.face hardware HAL
 and registers as a WEAK (Class 2) biometric.
 
-This repository produces two KernelSU modules that are installed separately:
+This repository produces a **unified OTA-safe KernelSU module**
+(`faceunlock-gta4l.zip`, id `faceunlock_gta4l`) that installs the full
+ParanoidSense stack and patches `services.jar` dynamically on the device:
 
-| Module | Artifact | Content |
+| Artifact | Module ID | Content |
 | --- | --- | --- |
-| `faceunlock_app` | `faceunlock-m1.zip` | `com.android.faceunlock` priv-app, Settings overlay, permission and feature XMLs |
-| `faceunlock_services` | `faceunlock-m2.zip` | Patched `services.jar` with the Sense provider and permission hooks, `ro.face.sense_service=true` |
+| `faceunlock-gta4l.zip` | `faceunlock_gta4l` | `com.android.faceunlock` priv-app, Settings RRO overlay, permission XMLs, `ro.face.sense_service=true`, `sense-classes.dex`, and on-device `dexlib2` patcher (`patcher.dex`) |
 
-The modules are built only for one verified ROM build. Both refuse
-installation on any other fingerprint or build id.
+On install and on every boot (`post-fs-data.sh`), the module checks the
+SHA-256 of the stock `/system/framework/services.jar`. After a ROM/OTA
+update, it automatically re-patches the new `services.jar` (appending
+`sense-classes.dex` as the next `classesN.dex`), caches it, and
+bind-mounts it in `post-mount.sh` above any metamodule overlay. If a
+future ROM changes a required method signature, patching aborts safely
+and leaves the stock `services.jar` untouched (no bootloop). It also
+enforces non-root `umount_modules=false` KernelSU profiles for
+`com.android.settings` and `com.android.faceunlock`.
+
+Legacy split modules (`faceunlock_app` / `faceunlock-m1.zip` and
+`faceunlock_services` / `faceunlock-m2.zip`) remain in the repo for
+reference and are automatically disabled if present when installing the
+unified module.
 
 ## Verified target
 

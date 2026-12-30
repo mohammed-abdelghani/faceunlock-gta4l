@@ -1,0 +1,6 @@
+id=faceunlock_gta4l
+name=Face Unlock (Unified OTA-Safe)
+version=v2.0
+versionCode=200
+author=facework
+description=Unified ParanoidSense face unlock module (priv-app, Settings overlay, permissions, and OTA-safe on-device services.jar patcher). Automatically re-patches services.jar after ROM updates.
